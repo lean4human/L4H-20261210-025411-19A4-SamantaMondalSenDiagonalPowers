@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-025411-19A4-SamantaMondalSenDiagonalPowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $N\\in\\mathbb{N}$ and every phase function $\\theta:X_N\\to\\mathbb{R}$, let $U_\\theta$ be the diagonal unitary with entry $e^{i\\theta(x)}$ at the computational basis index $x$. Then\n$$E_N(U_\\theta)=D_N(U_\\theta).$$",
+          "title": "Equal entangling and disentangling powers of diagonal qubit unitaries (Samanta–Mondal–Sen, Appendix B.3)",
+          "value": "The equality identifies the entangling and disentangling powers for every diagonal phase gate in the qubit amplitude model at arbitrary qubit count, extending the one-phase family and the sizes sampled in the paper."
+        },
+        "zh": {
+          "statement": "对每个 $N\\in\\mathbb{N}$ 及每个相位函数 $\\theta:X_N\\to\\mathbb{R}$，令 $U_\\theta$ 为在计算基下第 $x$ 个对角元为 $e^{i\\theta(x)}$ 的对角酉算子。证明\n$$E_N(U_\\theta)=D_N(U_\\theta).$$",
+          "title": "对角酉算子的多体纠缠与解纠缠能力相等（Samanta–Mondal–Sen，附录 B.3）",
+          "value": "该等式将原文单相位门的结论及有限规模的数值观察推广到任意量子比特数和任意对角相位门。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mrinmoy Samanta",
+          "Sudipta Mondal",
+          "Aditi Sen (De)"
+        ],
+        "locator": "Appendix B §3, p. 8, final paragraph, especially the sentence “It also indicates that such an equivalence may hold for arbitrary diagonal unitary operators acted on arbitrary number of qubits.”",
+        "path": "README.md",
+        "prior_credit": "The source analytically proves the one-phase family in Proposition 2 and reports numerical agreement for random diagonal gates at three, four and five qubits. The fixed TrureTuring declaration at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 proves the complete equality for every natural N and every independent computational-basis phase function, using the stated G, E and D definitions.",
+        "revision": "89ddbabfa1fa5537fa92c3f9345f43a5a1605340",
+        "sha256": "d0aa059f2bbd511a35f2e3b62ac40161b33f5a476663924d160bc4252b3057c0"
+      },
+      "state": "preparing",
+      "target_digest": "1f866930405230c5af238e501439131c8465771bc94c1225f94404d9d5d2d5e5"
+    }
+  }
 }
