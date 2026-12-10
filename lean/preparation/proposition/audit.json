@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The physical nontrivial bipartitions begin at N of at least two. The README discloses the zero- and one-qubit convention used by Lean.",
+      "clause": "diagonal-qubit-domain",
+      "conclusion": "For each such U the goal equates the two powers evaluated on the same U at the same qubit count.",
+      "definitions": "A function from Fin N to Fin 2 is a binary basis string. Matrix.diagonal sets its indexed entry to the complex exponential of the corresponding real phase times I.",
+      "dependencies": "The matrix example uses Mathlib diagonal matrices and the complex exponential at a purely imaginary argument.",
+      "hypotheses": "Diagonal unitarity is expressed by the matrix construction. Every unit-modulus complex diagonal entry admits a real phase, with independent choices at different basis indices.",
+      "nonvacuity": "For every natural N a zero phase function yields the identity gate, and phase functions with independent nonzero entries are also admitted.",
+      "quantifiers": "The Lean target quantifies over every natural N and then every real phase function on the full qubit basis.",
+      "scope_and_credit": "The paper authors propose the all-diagonal qubit extension in Appendix B.3. The fixed TrureTuring claim supplies the all-natural version with the stated boundary convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N equal to zero the product is empty and yields the unit scalar. For N equal to one each normalized one-qubit amplitude function is a product input.",
+      "clause": "normalized-product-input",
+      "conclusion": "The predicate supplies exactly the normalized product inputs over which the two powers in the submitted proposition are optimized.",
+      "definitions": "The finite sum of squared moduli is one, and the components of the tensor product are the products of the corresponding local amplitudes.",
+      "dependencies": "This predicate uses the finite qubit index, finite products of amplitudes and the real-valued squared complex norm.",
+      "hypotheses": "Global normalization makes each nonempty family of local factors nonzero. For positive N those factors can be rescaled to unit length with the same product state.",
+      "nonvacuity": "Choosing the local basis vector at zero on every site supplies a normalized product input at every N, including the empty product.",
+      "quantifiers": "The predicate asks for one family of local complex amplitudes, with its product formula valid for every global basis index.",
+      "scope_and_credit": "Eq. (1) and Appendix A supply the fully separable input definition. The Lean encoding allows every complex local phase in the product amplitudes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no split with both parts nonempty for zero or one site. At two sites the only split up to exchange is the pair of singleton sites.",
+      "clause": "normalized-biseparable-family",
+      "conclusion": "The subtype ranges over the normalized pure states separable across at least one bipartition, which is the paper’s non-genuinely entangled family for the overlap.",
+      "definitions": "Each basis string restricts to A and its complement. The product of the two restricted amplitudes gives separation across that bipartition.",
+      "dependencies": "Finite set complement, restriction to subtypes and scalar multiplication implement the two tensor factors at the amplitude level.",
+      "hypotheses": "The state is normalized and the two parts of the split are nonempty, which makes the split a genuine bipartition of the sites.",
+      "nonvacuity": "For at least two sites the computational basis product state factors across a singleton and its nonempty complement and belongs to the subtype.",
+      "quantifiers": "The predicate existentially chooses a finite subset of sites and two amplitude functions, then requires factorization for every basis string.",
+      "scope_and_credit": "Appendix A supplies the bipartition characterization. The fixed TrureTuring definitions specify the same normalization and complement constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For at least two qubits the family is a nonempty finite union of compact normalized product images. For zero or one qubit Lean supplies its empty supremum convention.",
+      "clause": "generalized-geometric-measure",
+      "conclusion": "The measure subtracts the supremum of squared overlaps from one, matching the order and exponent in Appendix A.1.",
+      "definitions": "The dot product after conjugating phi is the overlap with phi in the first slot. Its normSq is the squared modulus of that overlap.",
+      "dependencies": "The formula uses the finite Hermitian overlap, its squared modulus and the indexed real supremum. Continuity and compactness identify the nonempty supremum with an attained maximum.",
+      "hypotheses": "The paper applies GGM to unit states. Here the actual arguments are unitary images of normalized product inputs and the comparison states are normalized.",
+      "nonvacuity": "For a biseparable unit state at N of at least two, the state itself is a comparison state with unit overlap, and Cauchy–Schwarz bounds all overlaps by one.",
+      "quantifiers": "The supremum ranges over the entire biseparable subtype for a fixed state psi and fixed qubit count.",
+      "scope_and_credit": "Appendix A.1 defines the GGM used here. The manuscript explicitly attributes the Lean supremum formulation and its degenerate dimensions to the cited formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N of at least two the normalized fully separable family is compact and the overlap maximum gives a continuous G. For smaller N the fixed Lean G convention applies.",
+      "clause": "entangling-power",
+      "conclusion": "The entangling power uses the output under U and equals the maximum in Eq. (1) in the physical regime.",
+      "definitions": "Matrix.mulVec applies U to the input amplitude vector, and the geometric measure is evaluated on that resulting vector.",
+      "dependencies": "The definition uses matrix-vector multiplication and depends on the fully separable predicate and the geometric measure.",
+      "hypotheses": "The goal instantiates this definition with a unitary diagonal matrix, so the unit input normalization persists at the argument of G.",
+      "nonvacuity": "The computational basis product states give admissible inputs for every gate and every N, so the outer optimization always has inputs.",
+      "quantifiers": "For a fixed gate the indexed supremum varies psi over the whole normalized fully separable subtype at the same N.",
+      "scope_and_credit": "Eq. (1) supplies the power. Optimizing over the full product family leaves the separate proposed simplifications of the optimal input outside this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjoint preserves the matrix dimension, so the disclosed empty biseparable convention at zero and one qubit is shared by both powers.",
+      "clause": "disentangling-power",
+      "conclusion": "The Lean expression gives D of U as E of the adjoint of U, matching the direction of Eq. (2).",
+      "definitions": "Matrix.conjTranspose is the adjoint, which is the inverse on the diagonal unitary instances of the target.",
+      "dependencies": "The only additional matrix operation in this definition is the conjugate transpose, with all optimization inherited from E.",
+      "hypotheses": "The target’s gate and its adjoint are both unitary. Hence the entangling power used to define D receives normalized output states in either direction.",
+      "nonvacuity": "The same computational basis product input used for E of U is also eligible in E of the adjoint of U.",
+      "quantifiers": "For each fixed U, D uses the same qubit count and fully separable input subtype as E, applied through E to the adjoint gate.",
+      "scope_and_credit": "Eq. (2) defines the reverse-gate power. The theorem compares that power and E using the same original gate argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero and one qubit the empty biseparable supremum gives zero under the real convention, so both powers are one here. The paper’s multipartite interpretation uses at least two qubits.",
+      "clause": "universal-equality-and-boundary",
+      "conclusion": "The requested positive assertion is the equality of the two optimized real values. The designated upstream theorem proves this equality over the full frozen domain.",
+      "definitions": "The left side is the entangling power of U. The right side is the disentangling power of the same U, which invokes the entangling power of its adjoint.",
+      "dependencies": "The frozen proposition uses the five displayed local definitions and Mathlib. The pinned solution unfolds the same definitions and applies the distinct TrureTuring result declaration.",
+      "hypotheses": "The sole gate restriction is computational-basis diagonal unitarity encoded by its entries. Product inputs have arbitrary complex local factors subject to normalization.",
+      "nonvacuity": "For every N the gate family includes the identity, and its power computations optimize over nonempty normalized input sets. The biseparable subtype is nonempty for N of at least two.",
+      "quantifiers": "The equality is universally quantified over N and all real phase assignments to its basis, including assignments with several varying phases.",
+      "scope_and_credit": "The original authors state the generalization tentatively after the three-, four- and five-qubit simulations. Their Proposition 2 treats the single-phase family. TrureTuring receives credit for the full Lean theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b20746a2f09a99a59bbabf173516197c8f4df2bf577ee2a447f48e6308652d7",
+  "repository": "lean4human/L4H-20261210-025411-19A4-SamantaMondalSenDiagonalPowers",
+  "reviewer_operation": "site-review-ylpTignTmyP8M4EmBA-g5QbIhLO4IUuIccIDAbRbyf4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The closing sentence of Appendix B.3 refers to the equality of the powers just discussed for diagonal gates. The seven clauses cover the full qubit and phase quantifiers, normalized fully separable and biseparable states, the overlap measure, both optimized powers with the adjoint in D, and the exact equality. Eq. (1), Eq. (2) and Appendix A.1 fix the definitions. The frozen manuscript expressly identifies the small-N convention. Proposition 2 and the simulations retain their specific source credit, and the later TrureTuring theorem answers the entire frozen equality.",
+  "source_digest": "d0aa059f2bbd511a35f2e3b62ac40161b33f5a476663924d160bc4252b3057c0",
+  "target_id": "proposition"
+}
